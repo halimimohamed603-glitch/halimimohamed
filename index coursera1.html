@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Galerie photo interactive</title>
+  <style>
+    body {
+      margin: 24px;
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+      color: #111;
+    }
+
+    #image {
+      width: 575px;
+      height: 400px;
+      line-height: 400px;
+      margin: 0 auto 24px auto;
+      border: 5px solid #000;
+      background-color: #8e68ff;
+      background-image: url('');
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: cover;
+      text-align: center;
+      color: #fff;
+      font-size: 150%;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
+    }
+
+    .gallery {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .preview {
+      width: 180px;
+      height: 120px;
+      object-fit: cover;
+      border: 3px solid #000;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div id="image">
+    Hover over an image below to display here
+  </div>
+
+  <div class="gallery">
+    <img class="preview"
+         alt="Paysage de montagne au lever du soleil"
+         src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=900&q=80"
+         onmouseover="upDate(this)"
+         onmouseout="unDo()">
+
+    <img class="preview"
+         alt="Forêt brumeuse en automne"
+         src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=900&q=80"
+         onmouseover="upDate(this)"
+         onmouseout="unDo()">
+
+    <img class="preview"
+         alt="Côte rocheuse et océan"
+         src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80"
+         onmouseover="upDate(this)"
+         onmouseout="unDo()">
+  </div>
+
+  <script>
+    /* Name this external file gallery.js */
+
+    function upDate(previewPic) {
+      console.log("upDate déclenché");
+      console.log("alt :", previewPic.alt, "| src :", previewPic.src);
+
+      const imageDiv = document.getElementById("image");
+
+      if (!imageDiv) {
+        console.error("Élément #image introuvable.");
+        return;
+      }
+
+      imageDiv.style.backgroundImage = "url('" + previewPic.src + "')";
+      imageDiv.textContent = previewPic.alt;
+    }
+
+    function unDo() {
+      const imageDiv = document.getElementById("image");
+
+      if (!imageDiv) {
+        console.error("Élément #image introuvable.");
+        return;
+      }
+
+      imageDiv.style.backgroundImage = "url('')";
+      imageDiv.textContent = "Hover over an image below to display here";
+    }
+  </script>
+</body>
+</html>
